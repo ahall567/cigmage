@@ -21,8 +21,16 @@ public partial class CigInventory : Node
 			{
 				_currentValue = clampedValue;
 			}
+			
+			GD.Print($"CigInventory: {_currentValue}/{_maxValue}");
 		}
 	}
 
 	public bool IsEmpty => CurrentValue <= 0;
+	
+	// --- GODOT OVERRIDES ---
+	public override void _Ready()
+	{
+		_currentValue = _maxValue;
+	}
 }

@@ -11,6 +11,8 @@ public partial class CigBase : Node3D
     [Export] private float _refillRate;
     [Export] private float _maxLifetime;
 
+    private CigInventory _inventory;
+
     public Label3D StateLabel;
 
     public event Action Emptied;
@@ -50,6 +52,13 @@ public partial class CigBase : Node3D
 
     public void Relight()
     {
+        if (_inventory.IsEmpty)
+        {
+            GD.Print("No Cigs in inventory");
+            return;
+        }
+
+        _inventory.CurrentValue--;
         CurrentLifetime = _maxLifetime;
     }
 
@@ -57,6 +66,7 @@ public partial class CigBase : Node3D
     public override void _EnterTree()
     {
         StateLabel = this.GetChildByType<Label3D>();
+        _inventory = this.GetChildByType<CigInventory>();
     }
 
     public override void _Ready()

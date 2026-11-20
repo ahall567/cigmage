@@ -1,5 +1,6 @@
 using Godot;
 using CigMage.Extensions;
+using CigMage.PlayerCharacter;
 using CigMage.PlayerCharacter.Cig;
 using CigMage.StateMachine;
 using CigMage.Spells;
@@ -18,11 +19,17 @@ public abstract partial class PlayerCombatStateBase : State<PlayerCombatState>
     protected CigStateMachine CigStateMachine;
     protected CigBase Cig => CigStateMachine.Parent as CigBase;
 
-    public override void _Ready()
+    public override void Init()
     {
-        base._Ready();
-        SpellStateMachine = this.GetChildByType<SpellStateMachine>();
-        CigStateMachine = this.GetChildByType<CigStateMachine>();
+        if (StateMachine is PlayerCombatStateMachine machine)
+        {
+            CigStateMachine = machine.CigStateMachine;
+            SpellStateMachine = machine.SpellStateMachine;
+        }
+        else
+        {
+            GD.PushError($"{Name}: parent is not a PlayerCombatStateMachine");
+        }
     }
 
     public override void Enter()

@@ -25,6 +25,7 @@
 [ext_resource type="Script" uid="uid://bdl15hgmpvkub" path="res://Scripts/Combat/CombatHandler.cs" id="21_3nu1x"]
 [ext_resource type="Script" uid="uid://bu00kmn45x8xm" path="res://Scripts/Combat/PlayerCombat/ManaComponent.cs" id="22_w8k4c"]
 [ext_resource type="Script" uid="uid://cx7f3msraa047" path="res://Scripts/Combat/HealthComponent.cs" id="23_a3coa"]
+[ext_resource type="Script" uid="uid://cin47043gfa88" path="res://Scripts/Combat/PlayerCombat/StateMachine/PlayerCombatStateLight.cs" id="23_dvowb"]
 [ext_resource type="Script" uid="uid://d0s8gukj1746v" path="res://Scripts/Combat/HurtboxComponent.cs" id="24_ij8nk"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_f60y1"]
@@ -65,6 +66,7 @@ text = "CigState"
 
 [node name="CigInventory" type="Node" parent="PlayerHead/Camera3D/PlayerCombatController/CigBase" unique_id=1537882206]
 script = ExtResource("5_pd7d3")
+_maxValue = 5
 
 [node name="SpellBase" type="Node3D" parent="PlayerHead/Camera3D/PlayerCombatController" unique_id=617709902 node_paths=PackedStringArray("_combatController")]
 transform = Transform3D(-0.9578225, 0, -0.2873605, 0, 1, 0, 0.2873605, 0, -0.9578225, 1.5, 0, -2)
@@ -76,8 +78,10 @@ _spellData = ExtResource("5_dvowb")
 transform = Transform3D(-0.93988943, 0, 0.34147877, 0, 1, 0, -0.34147877, 0, -0.93988943, 0, 0, 0)
 text = "SpellState"
 
-[node name="PlayerCombatStateMachine" type="Node" parent="PlayerHead/Camera3D/PlayerCombatController" unique_id=988712418 node_paths=PackedStringArray("Parent")]
+[node name="PlayerCombatStateMachine" type="Node" parent="PlayerHead/Camera3D/PlayerCombatController" unique_id=988712418 node_paths=PackedStringArray("CigStateMachine", "SpellStateMachine", "Parent")]
 script = ExtResource("6_ey6oa")
+CigStateMachine = NodePath("PlayerCombatStateDrag/CigStateMachine")
+SpellStateMachine = NodePath("PlayerCombatStateCast/SpellStateMachine")
 Parent = NodePath("..")
 metadata/_custom_type_script = "uid://bumk1xf16apsp"
 
@@ -145,6 +149,11 @@ metadata/_custom_type_script = "uid://dmnb7esl3wdy0"
 [node name="SpellStateRecover" type="Node" parent="PlayerHead/Camera3D/PlayerCombatController/PlayerCombatStateMachine/PlayerCombatStateCast/SpellStateMachine" unique_id=545518898]
 script = ExtResource("20_j8u5n")
 metadata/_custom_type_script = "uid://b2lc0n6luj72"
+
+[node name="PlayerCombatStateLight" type="Node" parent="PlayerHead/Camera3D/PlayerCombatController/PlayerCombatStateMachine" unique_id=123655699 node_paths=PackedStringArray("StateLabel")]
+script = ExtResource("23_dvowb")
+StateLabel = NodePath("../../CombatStateLabel")
+metadata/_custom_type_script = "uid://cin47043gfa88"
 
 [node name="CombatHandler" type="Node" parent="PlayerHead/Camera3D/PlayerCombatController" unique_id=978138111 node_paths=PackedStringArray("_hurtbox", "_health")]
 script = ExtResource("21_3nu1x")

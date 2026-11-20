@@ -18,5 +18,9 @@ public partial class PlayerCombatStateIdle : PlayerCombatStateBase
         {
             StateMachine.ChangeState(PlayerCombatState.Drag);
         }
+        else if (@event.IsActionPressed("light_cig"))
+        {
+            StateMachine.ChangeState(PlayerCombatState.Light);
+        }
     }
 }
