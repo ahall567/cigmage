@@ -1,6 +1,5 @@
 using Godot;
 using System;
-using System.Dynamic;
 
 public partial class EventBus : Node
 {
@@ -13,6 +12,7 @@ public partial class EventBus : Node
     // --- PLAYER ---
     public event Action<float, float> ManaValueChanged;
     public event Action<float, float> PlayerHealthValueChanged;
+    public event Action<int> PlayerCigValueChanged;
     
     #endregion
     
@@ -26,6 +26,9 @@ public partial class EventBus : Node
 
     public void PublishPlayerHealthValueChanged(float newValue, float maxValue)
         => PlayerHealthValueChanged?.Invoke(newValue, maxValue);
+
+    public void PublishCigValueChanged(int newValue)
+        => PlayerCigValueChanged?.Invoke(newValue);
     
     // --- GODOT OVERRIDES ---
     public override void _Ready()

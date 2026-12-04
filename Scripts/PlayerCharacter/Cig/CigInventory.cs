@@ -1,4 +1,5 @@
 using Godot;
+using System;
 
 namespace CigMage.PlayerCharacter.Cig;
 
@@ -22,11 +23,15 @@ public partial class CigInventory : Node
 				_currentValue = clampedValue;
 			}
 			
+			CigAmountChanged.Invoke(_currentValue);
 			GD.Print($"CigInventory: {_currentValue}/{_maxValue}");
 		}
 	}
 
 	public bool IsEmpty => CurrentValue <= 0;
+	
+	// --- EVENTS ---
+	public event Action<int> CigAmountChanged;
 	
 	// --- GODOT OVERRIDES ---
 	public override void _Ready()

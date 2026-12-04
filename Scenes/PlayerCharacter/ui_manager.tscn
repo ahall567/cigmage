@@ -4,7 +4,8 @@
 [ext_resource type="Script" uid="uid://dtu5nmsgjuaux" path="res://Scripts/UI/ManaBar.cs" id="2_ptl2n"]
 [ext_resource type="FontFile" uid="uid://ltpasjwx7l8v" path="res://Assets/Fonts/Wizard.ttf" id="3_ptl2n"]
 [ext_resource type="Script" uid="uid://dpaitujr5ppla" path="res://Scripts/UI/HealthBar.cs" id="4_j7mnt"]
-[ext_resource type="Texture2D" uid="uid://dddbnau346hk8" path="res://Assets/Icons/cig_ui_icon.png" id="5_ihnbw"]
+[ext_resource type="Script" uid="uid://b3c5vnkwj5gbj" path="res://Scripts/UI/CigInventoryBox.cs" id="5_1tbck"]
+[ext_resource type="Texture2D" uid="uid://dtobgn003v0fg" path="res://Assets/Icons/cig_ui_icon_huge_outline.png" id="5_jn7y8"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_w6xil"]
 font = ExtResource("3_ptl2n")
@@ -170,28 +171,34 @@ grow_vertical = 0
 
 [node name="CigInventoryBox" type="HBoxContainer" parent="PlayerUIPanel/CigInventoryContainer" unique_id=125383254]
 layout_mode = 2
+script = ExtResource("5_1tbck")
 
 [node name="Cig4" type="TextureRect" parent="PlayerUIPanel/CigInventoryContainer/CigInventoryBox" unique_id=398728642]
+texture_filter = 1
 layout_mode = 2
-texture = ExtResource("5_ihnbw")
+texture = ExtResource("5_jn7y8")
 expand_mode = 2
 
-[node name="Cig3" type="TextureRect" parent="PlayerUIPanel/CigInventoryContainer/CigInventoryBox" unique_id=1645524234]
+[node name="Cig5" type="TextureRect" parent="PlayerUIPanel/CigInventoryContainer/CigInventoryBox" unique_id=670201413]
+texture_filter = 1
 layout_mode = 2
-texture = ExtResource("5_ihnbw")
+texture = ExtResource("5_jn7y8")
 expand_mode = 2
 
-[node name="Cig2" type="TextureRect" parent="PlayerUIPanel/CigInventoryContainer/CigInventoryBox" unique_id=811094662]
+[node name="Cig2" type="TextureRect" parent="PlayerUIPanel/CigInventoryContainer/CigInventoryBox" unique_id=268184728]
+texture_filter = 1
 layout_mode = 2
-texture = ExtResource("5_ihnbw")
+texture = ExtResource("5_jn7y8")
 expand_mode = 2
 
-[node name="Cig1" type="TextureRect" parent="PlayerUIPanel/CigInventoryContainer/CigInventoryBox" unique_id=1941956562]
+[node name="Cig1" type="TextureRect" parent="PlayerUIPanel/CigInventoryContainer/CigInventoryBox" unique_id=1329769221]
+texture_filter = 1
 layout_mode = 2
-texture = ExtResource("5_ihnbw")
+texture = ExtResource("5_jn7y8")
 expand_mode = 2
 
-[node name="Cig0" type="TextureRect" parent="PlayerUIPanel/CigInventoryContainer/CigInventoryBox" unique_id=814650444]
+[node name="Cig0" type="TextureRect" parent="PlayerUIPanel/CigInventoryContainer/CigInventoryBox" unique_id=500129398]
+texture_filter = 1
 layout_mode = 2
-texture = ExtResource("5_ihnbw")
+texture = ExtResource("5_jn7y8")
 expand_mode = 2

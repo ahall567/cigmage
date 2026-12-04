@@ -11,6 +11,7 @@ public partial class CigBase : Node3D
     [Export] private float _refillRate;
     [Export] private float _maxLifetime;
 
+    // TODO: Subscribe to CigAmountChanged event and publish in EventBus
     private CigInventory _inventory;
 
     public Label3D StateLabel;
