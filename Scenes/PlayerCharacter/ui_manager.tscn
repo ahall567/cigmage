@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://dtu5nmsgjuaux" path="res://Scripts/UI/ManaBar.cs" id="2_ptl2n"]
 [ext_resource type="FontFile" uid="uid://ltpasjwx7l8v" path="res://Assets/Fonts/Wizard.ttf" id="3_ptl2n"]
 [ext_resource type="Script" uid="uid://dpaitujr5ppla" path="res://Scripts/UI/HealthBar.cs" id="4_j7mnt"]
+[ext_resource type="Texture2D" uid="uid://dddbnau346hk8" path="res://Assets/Icons/cig_ui_icon.png" id="5_ihnbw"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_w6xil"]
 font = ExtResource("3_ptl2n")
@@ -117,7 +118,8 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
-[node name="PanelContainer" type="PanelContainer" parent="PlayerUIPanel" unique_id=1427334991]
+[node name="StatusBarContainer" type="PanelContainer" parent="PlayerUIPanel" unique_id=1427334991]
+self_modulate = Color(1, 1, 1, 0.3019608)
 layout_mode = 1
 anchors_preset = 2
 anchor_top = 1.0
@@ -128,12 +130,12 @@ grow_vertical = 0
 mouse_filter = 2
 theme = SubResource("Theme_ihnbw")
 
-[node name="VBoxContainer" type="VBoxContainer" parent="PlayerUIPanel/PanelContainer" unique_id=139004755]
+[node name="StatusBarBox" type="VBoxContainer" parent="PlayerUIPanel/StatusBarContainer" unique_id=139004755]
 layout_mode = 2
 mouse_filter = 2
 theme = SubResource("Theme_j7mnt")
 
-[node name="HealthBar" type="ProgressBar" parent="PlayerUIPanel/PanelContainer/VBoxContainer" unique_id=9133409]
+[node name="HealthBar" type="ProgressBar" parent="PlayerUIPanel/StatusBarContainer/StatusBarBox" unique_id=9133409]
 custom_minimum_size = Vector2(350, 30)
 layout_mode = 2
 mouse_filter = 2
@@ -143,7 +145,7 @@ value = 50.0
 show_percentage = false
 script = ExtResource("4_j7mnt")
 
-[node name="ManaBar" type="ProgressBar" parent="PlayerUIPanel/PanelContainer/VBoxContainer" unique_id=1197073500]
+[node name="ManaBar" type="ProgressBar" parent="PlayerUIPanel/StatusBarContainer/StatusBarBox" unique_id=1197073500]
 custom_minimum_size = Vector2(350, 30)
 layout_mode = 2
 mouse_filter = 2
@@ -152,3 +154,44 @@ theme_override_styles/fill = SubResource("StyleBoxFlat_anga3")
 value = 50.0
 show_percentage = false
 script = ExtResource("2_ptl2n")
+
+[node name="CigInventoryContainer" type="PanelContainer" parent="PlayerUIPanel" unique_id=886140912]
+self_modulate = Color(1, 1, 1, 0)
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -280.0
+offset_top = -70.0
+grow_horizontal = 0
+grow_vertical = 0
+
+[node name="CigInventoryBox" type="HBoxContainer" parent="PlayerUIPanel/CigInventoryContainer" unique_id=125383254]
+layout_mode = 2
+
+[node name="Cig4" type="TextureRect" parent="PlayerUIPanel/CigInventoryContainer/CigInventoryBox" unique_id=398728642]
+layout_mode = 2
+texture = ExtResource("5_ihnbw")
+expand_mode = 2
+
+[node name="Cig3" type="TextureRect" parent="PlayerUIPanel/CigInventoryContainer/CigInventoryBox" unique_id=1645524234]
+layout_mode = 2
+texture = ExtResource("5_ihnbw")
+expand_mode = 2
+
+[node name="Cig2" type="TextureRect" parent="PlayerUIPanel/CigInventoryContainer/CigInventoryBox" unique_id=811094662]
+layout_mode = 2
+texture = ExtResource("5_ihnbw")
+expand_mode = 2
+
+[node name="Cig1" type="TextureRect" parent="PlayerUIPanel/CigInventoryContainer/CigInventoryBox" unique_id=1941956562]
+layout_mode = 2
+texture = ExtResource("5_ihnbw")
+expand_mode = 2
+
+[node name="Cig0" type="TextureRect" parent="PlayerUIPanel/CigInventoryContainer/CigInventoryBox" unique_id=814650444]
+layout_mode = 2
+texture = ExtResource("5_ihnbw")
+expand_mode = 2
