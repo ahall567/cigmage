@@ -2,6 +2,7 @@ using Godot;
 using System.Collections.Generic;
 using CigMage.Extensions;
 using CigMage.Spells;
+using CigMage.PlayerCharacter.Cig;
 
 namespace CigMage.Combat.PlayerCombat;
 
@@ -11,10 +12,13 @@ public partial class PlayerCombatController : Node3D
     private ManaComponent _manaComponent;
     private HealthComponent _healthComponent;
     private SpellBase _spell;
+    private CigBase _cig;
+    private CombatHandler _combatHandler;
 
     public HealthComponent HealthComponent => _healthComponent;
     public ManaComponent ManaComponent => _manaComponent;
     public SpellBase Spell => _spell;
+    public CigBase Cig => _cig;
     
     
     // --- GODOT OVERRIDES ---
@@ -23,6 +27,8 @@ public partial class PlayerCombatController : Node3D
         _manaComponent = this.GetChildByType<ManaComponent>();
         _spell = this.GetChildByType<SpellBase>();
         _healthComponent = this.GetChildByType<HealthComponent>();
+        _cig = this.GetChildByType<CigBase>();
+        _combatHandler = this.GetChildByType<CombatHandler>();
 
         if (_spell != null)
         {
@@ -34,11 +40,18 @@ public partial class PlayerCombatController : Node3D
         {
             _healthComponent.HealthChanged += OnHealthChanged;
         }
+
+        if (_combatHandler != null)
+        {
+            _combatHandler.CigRefillTaken += OnCigRefillTaken;
+        }
     }
 
     public override void _ExitTree()
     {
-        _spell.SpellSpawned -= OnSpellSpawned;
+        if(_spell != null) _spell.SpellSpawned -= OnSpellSpawned;
+        if (_healthComponent != null) _healthComponent.HealthChanged -= OnHealthChanged;
+        if (_combatHandler != null) _combatHandler.CigRefillTaken -= OnCigRefillTaken;
     }
 
     // --- PUBLIC API ---
@@ -71,5 +84,10 @@ public partial class PlayerCombatController : Node3D
     {
         GD.Print($"PlayerCombatController: PlayerHealth: {newValue}");
         EventBus.Instance.PublishPlayerHealthValueChanged(newValue, maxValue);
+    }
+
+    private void OnCigRefillTaken(int amount)
+    {
+        _cig?.RefillInventory(amount);
     }
 }

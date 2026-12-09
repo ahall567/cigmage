@@ -22,6 +22,7 @@ public partial class CombatHandler : Node
     // --- EVENTS ---
     public event Action<float>? DamageTaken;
     public event Action<float>? KnockbackTaken;
+    public event Action<int>? CigRefillTaken;
     public event Action<CombatPayload>? PayloadHandled;
     // TODO: Put this in global event bus
     public event Action? HealthZero;
@@ -98,6 +99,12 @@ public partial class CombatHandler : Node
     {
         if (force <= 0) return;
         KnockbackTaken?.Invoke(force);
+    }
+
+    public void ApplyCigRefill(int amount)
+    {
+        if (amount <= 0) return;
+        CigRefillTaken?.Invoke(amount);
     }
 
     public void ApplyHeal(float amount)

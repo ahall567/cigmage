@@ -7,7 +7,7 @@ namespace CigMage.PlayerCharacter.Cig;
 
 public partial class CigBase : Node3D
 {
-    [Export] private PlayerCombatController _playerCombatController;
+    [Export] private ManaComponent _manaComponent;
     [Export] private float _refillRate;
     [Export] private float _maxLifetime;
 
@@ -45,7 +45,7 @@ public partial class CigBase : Node3D
         if (IsEmpty) return;
 
         float manaToAdd = Mathf.Min(_refillRate * (float)delta, _currentLifetime);
-        _playerCombatController.ManaComponent.Increase(manaToAdd);
+        _manaComponent.Increase(manaToAdd);
         CurrentLifetime -= manaToAdd;
         GD.Print($"Cig amount: {CurrentLifetime}");
     }
@@ -61,6 +61,12 @@ public partial class CigBase : Node3D
         _inventory.CurrentValue--;
         EventBus.Instance.PublishCigValueChanged(_inventory.CurrentValue);
         CurrentLifetime = _maxLifetime;
+    }
+
+    public void RefillInventory(int amount)
+    {
+        _inventory.CurrentValue++;
+        EventBus.Instance.PublishCigValueChanged(_inventory.CurrentValue);
     }
 
     // --- GODOT OVERRIDES ---

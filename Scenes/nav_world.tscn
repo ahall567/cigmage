@@ -23,6 +23,9 @@ sky = SubResource("Sky_uy5l6")
 tonemap_mode = 2
 glow_enabled = true
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lu27o"]
+albedo_color = Color(0.5372549, 0.31764707, 0.16078432, 1)
+
 [node name="NavigationRegion3D" type="NavigationRegion3D" unique_id=1212651794]
 navigation_mesh = SubResource("NavigationMesh_a4ac1")
 
@@ -37,6 +40,7 @@ environment = SubResource("Environment_lu27o")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
 use_collision = true
 size = Vector3(50, 1, 50)
+material = SubResource("StandardMaterial3D_lu27o")
 
 [node name="CSGBox3D2" type="CSGBox3D" parent="." unique_id=207031913]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.093, 0.5, 0)
