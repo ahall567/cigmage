@@ -82,12 +82,12 @@ public partial class PlayerCombatController : Node3D
 
     private void OnHealthChanged(float newValue, float maxValue)
     {
-        GD.Print($"PlayerCombatController: PlayerHealth: {newValue}");
         EventBus.Instance.PublishPlayerHealthValueChanged(newValue, maxValue);
     }
 
     private void OnCigRefillTaken(int amount)
     {
+        GD.Print("PlayerCombatController: OnCigRefillTaken");
         _cig?.RefillInventory(amount);
     }
 }

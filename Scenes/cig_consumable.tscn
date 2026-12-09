@@ -3,6 +3,8 @@
 [ext_resource type="Script" uid="uid://3la5hggmmlx6" path="res://Scripts/Consumables/Consumable.cs" id="1_mry51"]
 [ext_resource type="Script" uid="uid://cmcy30iuevh6v" path="res://Scripts/Combat/HitboxComponent.cs" id="2_jensb"]
 [ext_resource type="Script" uid="uid://bdl15hgmpvkub" path="res://Scripts/Combat/CombatHandler.cs" id="3_aevh8"]
+[ext_resource type="Script" uid="uid://donpugt8g6fpr" path="res://Scripts/Combat/Effects/CombatEffect.cs" id="4_x7m8i"]
+[ext_resource type="Script" uid="uid://cykfpxikxynye" path="res://Scripts/Combat/Effects/CigRefillEffect.cs" id="5_mry51"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_mry51"]
 albedo_color = Color(1, 0, 0, 1)
@@ -17,6 +19,10 @@ height = 1.0
 size = Vector3(0.5459051, 0.63825226, 0.5780258)
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_2cn4s"]
+
+[sub_resource type="Resource" id="Resource_jensb"]
+script = ExtResource("5_mry51")
+metadata/_custom_type_script = "uid://cykfpxikxynye"
 
 [node name="HealthConsumable" type="RigidBody3D" unique_id=677976375 node_paths=PackedStringArray("_pickupRange", "_combatHandler")]
 collision_layer = 128
@@ -45,4 +51,5 @@ shape = SubResource("SphereShape3D_2cn4s")
 script = ExtResource("3_aevh8")
 _debugName = "Consumable"
 _hitbox = NodePath("../PickupHitBox")
+_attackEffects = Array[ExtResource("4_x7m8i")]([SubResource("Resource_jensb")])
 metadata/_custom_type_script = "uid://bdl15hgmpvkub"
