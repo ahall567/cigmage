@@ -23,7 +23,7 @@ public partial class CigInventory : Node
 				_currentValue = clampedValue;
 			}
 			
-			CigAmountChanged.Invoke(_currentValue);
+			CigAmountChanged?.Invoke(_currentValue);
 			GD.Print($"CigInventory: {_currentValue}/{_maxValue}");
 		}
 	}

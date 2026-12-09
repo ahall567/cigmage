@@ -171,6 +171,7 @@ grow_vertical = 0
 
 [node name="CigInventoryBox" type="HBoxContainer" parent="PlayerUIPanel/CigInventoryContainer" unique_id=125383254]
 layout_mode = 2
+alignment = 2
 script = ExtResource("5_1tbck")
 
 [node name="Cig4" type="TextureRect" parent="PlayerUIPanel/CigInventoryContainer/CigInventoryBox" unique_id=398728642]
