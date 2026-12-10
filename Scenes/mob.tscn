@@ -59,7 +59,7 @@ metadata/_custom_type_script = "uid://cx7f3msraa047"
 
 [node name="NavigationAgent3D" type="NavigationAgent3D" parent="." unique_id=182822310]
 avoidance_enabled = true
-radius = 1.0
+radius = 0.7
 debug_enabled = true
 
 [node name="Hurtbox" type="Area3D" parent="." unique_id=1416389272]
