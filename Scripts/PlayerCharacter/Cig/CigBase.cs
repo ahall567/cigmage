@@ -52,6 +52,11 @@ public partial class CigBase : Node3D
 
     public void Relight()
     {
+        if (!IsEmpty)
+        {
+            GD.Print("Cigarette is already lit.");
+            return;
+        }
         if (_inventory.IsEmpty)
         {
             GD.Print("No Cigs in inventory");

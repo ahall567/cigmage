@@ -17,7 +17,7 @@ public abstract partial class PlayerCombatStateBase : State<PlayerCombatState>
     protected SpellBase Spell => SpellStateMachine.Parent as SpellBase;
     
     protected CigStateMachine CigStateMachine;
-    protected CigBase Cig => CigStateMachine.Parent as CigBase;
+    protected CigBase Cig => PlayerCombatControllerParent.Cig;
 
     public override void Init()
     {
