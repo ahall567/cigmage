@@ -27,6 +27,7 @@
 [ext_resource type="Script" uid="uid://cx7f3msraa047" path="res://Scripts/Combat/HealthComponent.cs" id="23_a3coa"]
 [ext_resource type="Script" uid="uid://cin47043gfa88" path="res://Scripts/Combat/PlayerCombat/StateMachine/PlayerCombatStateLight.cs" id="23_dvowb"]
 [ext_resource type="Script" uid="uid://d0s8gukj1746v" path="res://Scripts/Combat/HurtboxComponent.cs" id="24_ij8nk"]
+[ext_resource type="Script" uid="uid://bwe1vosondtnp" path="res://Scenes/PlayerCharacter/MobTargets.cs" id="28_ey6oa"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_f60y1"]
 
@@ -182,3 +183,18 @@ metadata/_custom_type_script = "uid://d0s8gukj1746v"
 transform = Transform3D(1.1, 0, 0, 0, 1.1, 0, 0, 0, 1.1, 0, 0, 0)
 shape = SubResource("CapsuleShape3D_e3o0i")
 debug_color = Color(0.6392157, 0, 0, 0.41960785)
+
+[node name="MobTargets" type="Node3D" parent="." unique_id=1934281610]
+script = ExtResource("28_ey6oa")
+
+[node name="Node3D" type="Node3D" parent="MobTargets" unique_id=655794311]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1.1003587)
+
+[node name="Node3D2" type="Node3D" parent="MobTargets" unique_id=1251918077]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.0956085, 0, 0)
+
+[node name="Node3D3" type="Node3D" parent="MobTargets" unique_id=1784298732]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.2279452, 0, 0)
+
+[node name="Node3D4" type="Node3D" parent="MobTargets" unique_id=94092544]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.032509804, 0, 1.0980988)

@@ -8,7 +8,7 @@ namespace CigMage.Environment;
 
 public partial class MobSpawnController : Node3D
 {
-	[Export] public Player PlayerReference;
+	[Export] public Player Player;
 	[Export] public PackedScene mobScene;
 	[Export] private Godot.Collections.Array<PackedScene> _consumableDrops;
 	[Export] private Godot.Collections.Array<bool> _dropRate;
@@ -51,7 +51,7 @@ public partial class MobSpawnController : Node3D
 
 		if (mobNode is MobController mobController)
 		{
-			mobController.Init(PlayerReference);
+			mobController.Init(Player.GetNextTarget());
 			mobController.MobDied += OnMobDied;
 		}
 		

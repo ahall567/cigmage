@@ -10,7 +10,7 @@ public partial class MobController : CharacterBody3D
 {
     [Export] private float _movementSpeed;
     
-    private Player _player;
+    private Node3D _target;
 
     private Timer _attackCooldown;
     
@@ -38,7 +38,7 @@ public partial class MobController : CharacterBody3D
 
     public override void _PhysicsProcess(double delta)
     {
-        _navAgent.TargetPosition = _player.GlobalPosition;
+        _navAgent.TargetPosition = _target.GlobalPosition;
         
         Vector3 velocity = Velocity;
 
@@ -79,9 +79,9 @@ public partial class MobController : CharacterBody3D
     // --- PUBLIC API ---
     
     // Temporary logic for Player reference injection - find a better way to do this later
-    public void Init(Player player)
+    public void Init(Node3D target)
     {
-        _player = player;
+        _target = target;
         _movementSpeed = 3; // TODO: Un-Magic number this
     }
 

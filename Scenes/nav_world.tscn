@@ -63,9 +63,9 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.1120346, 1.5290785, 0)
 
 [node name="UIManager" parent="." unique_id=1056439967 instance=ExtResource("7_t1535")]
 
-[node name="MobSpawnController" parent="." unique_id=1381465356 node_paths=PackedStringArray("PlayerReference") instance=ExtResource("3_uy5l6")]
+[node name="MobSpawnController" parent="." unique_id=1381465356 node_paths=PackedStringArray("Player") instance=ExtResource("3_uy5l6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25900388, 11.645174)
-PlayerReference = NodePath("../Player")
+Player = NodePath("../Player")
 mobScene = ExtResource("4_lu27o")
 _consumableDrops = Array[PackedScene]([ExtResource("5_lu27o"), ExtResource("6_wbqnv"), ExtResource("6_wbqnv"), ExtResource("6_wbqnv")])
 _dropRate = Array[bool]([true, false, false, false])

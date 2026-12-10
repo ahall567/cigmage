@@ -10,15 +10,13 @@ public partial class Player : CharacterBody3D
 	private float _acceleration = 0.5f;
 
 	private PlayerHead _head;
+	private MobTargets _targets;
 	
+	// --- GODOT OVERRIDES ---
 	public override void _Ready()
 	{
 		_head = this.GetChildByType<PlayerHead>();
-	}
-
-	public override void _UnhandledInput(InputEvent @event)
-	{
-		
+		_targets = this.GetChildByType<MobTargets>();
 	}
 
 	public override void _PhysicsProcess(double delta)
@@ -55,5 +53,11 @@ public partial class Player : CharacterBody3D
 
 		Velocity = velocity;
 		MoveAndSlide();
+	}
+	
+	// --- PUBLIC API ---
+	public Node3D GetNextTarget()
+	{
+		return _targets.GetNextTarget();
 	}
 }
