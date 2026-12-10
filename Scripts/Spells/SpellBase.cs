@@ -7,7 +7,7 @@ namespace CigMage.Spells;
 
 public partial class SpellBase : Node3D
 {
-    [Export] private PlayerCombatController _combatController;
+    [Export] private ManaComponent _mana;
     [Export] private SpellDataResource _spellData;
     
     public SpellDataResource SpellData => _spellData;
@@ -27,7 +27,7 @@ public partial class SpellBase : Node3D
     // --- PUBLIC API ---
     public bool TrySpellCast()
     {
-        switch (_combatController.GetManaValue() >= _spellData.ManaCost)
+        switch (_mana.CurrentValue >= _spellData.ManaCost)
         {
             case true:
                 SpawnSpell();
