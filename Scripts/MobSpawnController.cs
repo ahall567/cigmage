@@ -2,6 +2,7 @@ using CigMage.Extensions;
 using Godot;
 using CigMage.Mobs;
 using CigMage.PlayerCharacter;
+using CigMage.Utils;
 
 namespace CigMage.Environment;
 
@@ -9,13 +10,19 @@ public partial class MobSpawnController : Node3D
 {
 	[Export] public Player PlayerReference;
 	[Export] public PackedScene mobScene;
-	[Export] public PackedScene consumableScene;
+	[Export] private Godot.Collections.Array<PackedScene> _consumableDrops;
+
+	private ShuffleBag<PackedScene> _consumableShuffleBag;
 
 	private Timer _spawnCooldown;
 
 	// --- GODOT OVERRIDES ---
 	public override void _Ready()
 	{
+		// Init shufflebag
+		_consumableShuffleBag = new ShuffleBag<PackedScene>(_consumableDrops);
+		
+		// Init spawn timer
 		_spawnCooldown = new Timer();
 		_spawnCooldown.WaitTime = 2f;
 		_spawnCooldown.Timeout += OnCooldownExpired;
@@ -56,7 +63,9 @@ public partial class MobSpawnController : Node3D
 
 	private void OnMobDied(MobController mobController)
 	{
-		Node consumableNode = consumableScene.Instantiate();
+		PackedScene nextScene = _consumableShuffleBag.GetNext();
+		
+		Node consumableNode = nextScene.Instantiate();
 
 		if (consumableNode is Node3D node3D)
 		{
