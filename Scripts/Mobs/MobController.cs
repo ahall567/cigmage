@@ -25,6 +25,7 @@ public partial class MobController : CharacterBody3D
     {
         _combatHandler = this.GetChildByType<CombatHandler>();
         _navAgent = this.GetChildByType<NavigationAgent3D>();
+        _navAgent.VelocityComputed += OnVelocityComputed;
 
         _attackCooldown = new Timer();
         _attackCooldown.WaitTime = 0.25f; // TODO: Un-magic number this
@@ -40,35 +41,36 @@ public partial class MobController : CharacterBody3D
     {
         _navAgent.TargetPosition = _target.GlobalPosition;
         
+        // Check for gravity
         Vector3 velocity = Velocity;
-
         if (!IsOnFloor())
         {
             velocity += GetGravity() * (float)delta;
         }
+        Velocity = velocity;
+
+        Vector3 desired = Vector3.Zero;
 
         if (!_navAgent.IsNavigationFinished())
         {
             Vector3 next = _navAgent.GetNextPathPosition();
-            
-            if (!next.IsEqualApprox(GlobalPosition))
+            Vector3 flat = new Vector3(next.X - GlobalPosition.X, 0f, next.Z - GlobalPosition.Z);
+
+            if (flat.LengthSquared() > 0.0001f)
             {
                 LookAt(new Vector3(next.X, GlobalPosition.Y, next.Z), Vector3.Up);
+                desired = flat.Normalized() * _movementSpeed;
             }
-            
-            Vector3 diff = next - GlobalPosition;
-            Vector3 dir = diff.Normalized();
-            velocity.X = dir.X * _movementSpeed;
-            velocity.Z = dir.Z * _movementSpeed;
+        }
+
+        if (_navAgent.AvoidanceEnabled)
+        {
+            _navAgent.Velocity = desired;
         }
         else
         {
-            velocity.X = 0f;
-            velocity.Z = 0f;
+            OnVelocityComputed(desired);
         }
-
-        Velocity = velocity;
-        MoveAndSlide();
     }
 
     public override void _ExitTree()
@@ -94,9 +96,19 @@ public partial class MobController : CharacterBody3D
     private void UnsubscribeFromEvents()
     {
         _combatHandler.HealthZero -= OnHealthZero;
+        _navAgent.VelocityComputed -= OnVelocityComputed;
     }
     
     // --- EVENT HANDLERS ---
+    private void OnVelocityComputed(Vector3 safeVelocity)
+    {
+        Vector3 velocity = Velocity;
+        velocity.X = safeVelocity.X;
+        velocity.Z = safeVelocity.Z;
+        Velocity = velocity;
+        MoveAndSlide();
+    }
+    
     private void OnAttackCooldownExpired()
     {
         _combatHandler.ImpulseAttack();
