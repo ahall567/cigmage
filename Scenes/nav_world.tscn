@@ -68,6 +68,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25900388, 11.645174)
 PlayerReference = NodePath("../Player")
 mobScene = ExtResource("4_lu27o")
 _consumableDrops = Array[PackedScene]([ExtResource("5_lu27o"), ExtResource("6_wbqnv"), ExtResource("6_wbqnv"), ExtResource("6_wbqnv")])
+_dropRate = Array[bool]([true, false, false, false])
 
 [node name="HealthConsumable" parent="." unique_id=677976375 instance=ExtResource("5_lu27o")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 2, -5)
