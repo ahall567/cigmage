@@ -21,7 +21,7 @@ public partial class ProjectileEntity : RigidBody3D
 	// --- INTERNAL LOGIC ---
 	private void Launch()
 	{
-		ApplyCentralImpulse(GlobalTransform.Basis.Z.Normalized() * _forceAmount);
+		ApplyCentralImpulse(-GlobalTransform.Basis.Z.Normalized() * _forceAmount);
 	}
 
 	private void ActivateAttack()
