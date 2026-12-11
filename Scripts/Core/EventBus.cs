@@ -1,6 +1,8 @@
 using Godot;
 using System;
 
+namespace CigMage;
+
 public partial class EventBus : Node
 {
     public static EventBus Instance { get; private set; }
