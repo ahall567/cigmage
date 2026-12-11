@@ -39,6 +39,7 @@ public partial class PlayerCombatController : Node3D
         if (_healthComponent != null)
         {
             _healthComponent.HealthChanged += OnHealthChanged;
+            _healthComponent.HealthZero += OnHealthZero;
         }
 
         if (_combatHandler != null)
@@ -50,7 +51,11 @@ public partial class PlayerCombatController : Node3D
     public override void _ExitTree()
     {
         if(_spell != null) _spell.SpellSpawned -= OnSpellSpawned;
-        if (_healthComponent != null) _healthComponent.HealthChanged -= OnHealthChanged;
+        if (_healthComponent != null)
+        {
+            _healthComponent.HealthChanged -= OnHealthChanged;
+            _healthComponent.HealthZero -= OnHealthZero;
+        }
         if (_combatHandler != null) _combatHandler.CigRefillTaken -= OnCigRefillTaken;
     }
 
@@ -83,6 +88,11 @@ public partial class PlayerCombatController : Node3D
     private void OnHealthChanged(float newValue, float maxValue)
     {
         EventBus.Instance.PublishPlayerHealthValueChanged(newValue, maxValue);
+    }
+
+    private void OnHealthZero()
+    {
+        EventBus.Instance.PublishPlayerHealthZero();
     }
 
     private void OnCigRefillTaken(int amount)

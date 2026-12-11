@@ -33,10 +33,10 @@ public partial class Consumable : RigidBody3D
 		float baseY = _meshInstance.Position.Y;
 
 		_tween = CreateTween().SetLoops();
-		_tween.TweenProperty(_meshInstance, "position:y", baseY + 0.25f, 0.5)
+		_tween.TweenProperty(_meshInstance, "position:y", baseY + 0.25f, 1)
 			.SetTrans(Tween.TransitionType.Sine)
 			.SetEase(Tween.EaseType.InOut);
-		_tween.TweenProperty(_meshInstance, "position:y", baseY - 0.25f, 0.5)
+		_tween.TweenProperty(_meshInstance, "position:y", baseY - 0.25f, 1)
 			.SetTrans(Tween.TransitionType.Sine)
 			.SetEase(Tween.EaseType.InOut);
 	}

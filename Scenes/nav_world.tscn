@@ -71,7 +71,7 @@ _consumableDrops = Array[PackedScene]([ExtResource("5_lu27o"), ExtResource("6_wb
 _dropRate = Array[bool]([true, false, false, false])
 
 [node name="HealthConsumable" parent="." unique_id=677976375 instance=ExtResource("5_lu27o")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 2, -5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 2.0788238, -5)
 
 [node name="HealthConsumable2" parent="." unique_id=1968363191 instance=ExtResource("6_wbqnv")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.031288, 0.20523274, 0.8855047)
