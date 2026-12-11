@@ -27,7 +27,7 @@
 [ext_resource type="Script" uid="uid://cx7f3msraa047" path="res://Scripts/Combat/HealthComponent.cs" id="23_a3coa"]
 [ext_resource type="Script" uid="uid://cin47043gfa88" path="res://Scripts/Combat/PlayerCombat/StateMachine/PlayerCombatStateLight.cs" id="23_dvowb"]
 [ext_resource type="Script" uid="uid://d0s8gukj1746v" path="res://Scripts/Combat/HurtboxComponent.cs" id="24_ij8nk"]
-[ext_resource type="Script" uid="uid://bwe1vosondtnp" path="res://Scenes/PlayerCharacter/MobTargets.cs" id="28_ey6oa"]
+[ext_resource type="Script" uid="uid://bwe1vosondtnp" path="res://Scripts/PlayerCharacter/MobTargets.cs" id="28_ey6oa"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_f60y1"]
 
