@@ -5,11 +5,12 @@
 [ext_resource type="PackedScene" uid="uid://d1bn2korxth60" path="res://Scenes/health_consumable.tscn" id="5_lu27o"]
 [ext_resource type="PackedScene" uid="uid://dg71jl6uuwxj6" path="res://Scenes/PlayerCharacter/player.tscn" id="5_wbqnv"]
 [ext_resource type="PackedScene" uid="uid://5aspps6v72yx" path="res://Scenes/cig_consumable.tscn" id="6_wbqnv"]
+[ext_resource type="Script" uid="uid://c852nxsdwkkm2" path="res://Scripts/Environment/SpawnArea.cs" id="7_4wc8v"]
 [ext_resource type="PackedScene" uid="uid://bo2qixpjdfybh" path="res://Scenes/PlayerCharacter/ui_manager.tscn" id="7_t1535"]
 
 [sub_resource type="NavigationMesh" id="NavigationMesh_a4ac1"]
-vertices = PackedVector3Array(-24.5, 0.3125, 7.25, -13.75, 0.3125, 7.25, -7.75, 0.3125, -1.75, -6.5, 0.3125, -2.5, -6.5, 0.3125, -24.5, -24.5, 0.3125, -24.5, -5.5, 0.3125, -2, -5.75, 0.3125, -1, -1, 0.3125, -0.5, -0.75, 0.3125, -1, 0, 0.3125, -1, 0, 0.3125, -24.5, 1.25, 0.3125, 0.25, 4.5, 0.3125, 0.25, 4.75, 0.3125, -1, 6.25, 0.3125, -24.5, 0.75, 0.3125, -1, 6.25, 0.3125, -1, 7.25, 0.3125, -1, 24.5, 0.3125, -1.25, 24.5, 0.3125, -24.5, 6, 0.3125, 1.25, 6, 0.3125, 1.75, 7, 0.3125, 1.75, 7.75, 0.3125, 1, 24.5, 0.3125, 2.5, 7.75, 0.3125, -0.75, 7.25, 0.3125, 2.25, 5, 0.3125, 2, 4.75, 0.3125, 1.25, 5, 0.3125, 3.75, 0.75, 0.3125, 1, -0.75, 0.3125, 1, -11.75, 0.3125, 7.5, -12.75, 0.3125, 8, -12.75, 0.3125, 24.5, 6, 0.3125, 24.5, 6, 0.3125, 4, 7.25, 0.3125, 3.75, 24.5, 0.3125, 24.5, -13.5, 0.3125, 8, -24.5, 0.3125, 24.5)
-polygons = [PackedInt32Array(2, 1, 0), PackedInt32Array(2, 0, 3), PackedInt32Array(3, 0, 4), PackedInt32Array(4, 0, 5), PackedInt32Array(9, 8, 6), PackedInt32Array(6, 8, 7), PackedInt32Array(9, 6, 10), PackedInt32Array(10, 6, 3), PackedInt32Array(10, 3, 4), PackedInt32Array(10, 4, 11), PackedInt32Array(13, 12, 14), PackedInt32Array(14, 12, 16), PackedInt32Array(14, 16, 11), PackedInt32Array(14, 11, 15), PackedInt32Array(15, 17, 14), PackedInt32Array(16, 10, 11), PackedInt32Array(18, 17, 19), PackedInt32Array(19, 17, 20), PackedInt32Array(20, 17, 15), PackedInt32Array(22, 21, 23), PackedInt32Array(23, 21, 24), PackedInt32Array(26, 19, 24), PackedInt32Array(24, 19, 25), PackedInt32Array(23, 24, 27), PackedInt32Array(27, 24, 25), PackedInt32Array(26, 18, 19), PackedInt32Array(22, 28, 21), PackedInt32Array(21, 28, 29), PackedInt32Array(32, 31, 30), PackedInt32Array(29, 28, 30), PackedInt32Array(29, 30, 13), PackedInt32Array(13, 30, 12), PackedInt32Array(12, 30, 31), PackedInt32Array(32, 30, 7), PackedInt32Array(7, 30, 33), PackedInt32Array(34, 33, 35), PackedInt32Array(35, 33, 36), PackedInt32Array(36, 33, 30), PackedInt32Array(36, 30, 37), PackedInt32Array(7, 8, 32), PackedInt32Array(38, 27, 25), PackedInt32Array(38, 25, 37), PackedInt32Array(37, 25, 36), PackedInt32Array(36, 25, 39), PackedInt32Array(1, 40, 0), PackedInt32Array(0, 40, 41), PackedInt32Array(41, 40, 35), PackedInt32Array(40, 34, 35)]
+vertices = PackedVector3Array(-9.75, 0.3125, 0.25, -9.25, 0.3125, 0.75, -7.75, 0.3125, -1.75, -10.75, 0.3125, 0.5, -49.5, 0.3125, 7.25, -13.75, 0.3125, 7.25, -10, 0.3125, 1.75, -10.75, 0.3125, 1.25, -6.5, 0.3125, -2.5, -6.5, 0.3125, -49.5, -49.5, 0.3125, -49.5, -5.5, 0.3125, -2, -5.75, 0.3125, -1, 4.5, 0.3125, -0.5, 4.75, 0.3125, -1, 6.25, 0.3125, -1, 6.25, 0.3125, -49.5, 7.25, 0.3125, -1, 49.5, 0.3125, -1.25, 49.5, 0.3125, -49.5, 6, 0.3125, 1.25, 6, 0.3125, 1.75, 7, 0.3125, 1.75, 7.75, 0.3125, 1, 49.5, 0.3125, 2.5, 7.75, 0.3125, -0.75, 7.25, 0.3125, 2.25, 5, 0.3125, 2, 4.5, 0.3125, 1, 5, 0.3125, 3.75, -11.75, 0.3125, 7.5, -12.75, 0.3125, 8, -12.75, 0.3125, 49.5, 6.25, 0.3125, 49.5, 6.25, 0.3125, 4, 7.25, 0.3125, 3.75, 49.5, 0.3125, 49.5, -13.5, 0.3125, 8, -49.5, 0.3125, 49.5)
+polygons = [PackedInt32Array(2, 1, 0), PackedInt32Array(0, 3, 2), PackedInt32Array(2, 3, 4), PackedInt32Array(7, 6, 5), PackedInt32Array(7, 5, 3), PackedInt32Array(3, 5, 4), PackedInt32Array(2, 4, 8), PackedInt32Array(8, 4, 9), PackedInt32Array(9, 4, 10), PackedInt32Array(14, 13, 11), PackedInt32Array(11, 13, 12), PackedInt32Array(11, 8, 14), PackedInt32Array(14, 8, 15), PackedInt32Array(15, 8, 9), PackedInt32Array(15, 9, 16), PackedInt32Array(17, 15, 18), PackedInt32Array(18, 15, 19), PackedInt32Array(19, 15, 16), PackedInt32Array(21, 20, 22), PackedInt32Array(22, 20, 23), PackedInt32Array(25, 18, 23), PackedInt32Array(23, 18, 24), PackedInt32Array(22, 23, 26), PackedInt32Array(26, 23, 24), PackedInt32Array(25, 17, 18), PackedInt32Array(21, 27, 20), PackedInt32Array(20, 27, 28), PackedInt32Array(30, 29, 31), PackedInt32Array(31, 29, 34), PackedInt32Array(31, 34, 32), PackedInt32Array(32, 34, 33), PackedInt32Array(27, 29, 28), PackedInt32Array(28, 29, 12), PackedInt32Array(12, 29, 30), PackedInt32Array(12, 13, 28), PackedInt32Array(35, 26, 24), PackedInt32Array(35, 24, 34), PackedInt32Array(34, 24, 33), PackedInt32Array(33, 24, 36), PackedInt32Array(5, 37, 4), PackedInt32Array(4, 37, 38), PackedInt32Array(38, 37, 32), PackedInt32Array(37, 31, 32)]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_yyn83"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -40,7 +41,7 @@ environment = SubResource("Environment_lu27o")
 [node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=1989668925]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
 use_collision = true
-size = Vector3(50, 1, 50)
+size = Vector3(100, 1, 100)
 material = SubResource("StandardMaterial3D_lu27o")
 
 [node name="CSGBox3D2" type="CSGBox3D" parent="." unique_id=207031913]
@@ -69,6 +70,17 @@ Player = NodePath("../Player")
 mobScene = ExtResource("4_lu27o")
 _consumableDrops = Array[PackedScene]([ExtResource("5_lu27o"), ExtResource("6_wbqnv"), ExtResource("6_wbqnv"), ExtResource("6_wbqnv")])
 _dropRate = Array[bool]([true, false, false, false])
+
+[node name="SpawnArea" type="Node3D" parent="MobSpawnController" unique_id=302389121 node_paths=PackedStringArray("_point1", "_point2")]
+script = ExtResource("7_4wc8v")
+_point1 = NodePath("Point1")
+_point2 = NodePath("Point2")
+
+[node name="Point1" type="Node3D" parent="MobSpawnController/SpawnArea" unique_id=1407170609]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -47.270893, 0, -57.914993)
+
+[node name="Point2" type="Node3D" parent="MobSpawnController/SpawnArea" unique_id=184986706]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 39.56511, 0, 32.86209)
 
 [node name="HealthConsumable" parent="." unique_id=677976375 instance=ExtResource("5_lu27o")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 2.0788238, -5)

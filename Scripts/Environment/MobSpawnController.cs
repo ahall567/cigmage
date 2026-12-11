@@ -16,11 +16,15 @@ public partial class MobSpawnController : Node3D
 	private ShuffleBag<PackedScene> _consumableShuffleBag;
 	private ShuffleBag<bool> _dropRateShuffleBag;
 
+	private SpawnArea _spawnArea;
 	private Timer _spawnCooldown;
 
 	// --- GODOT OVERRIDES ---
 	public override void _Ready()
 	{
+		// Get Children
+		_spawnArea = this.GetChildByType<SpawnArea>();
+		
 		// Init shufflebags
 		_consumableShuffleBag = new ShuffleBag<PackedScene>(_consumableDrops);
 		_dropRateShuffleBag = new ShuffleBag<bool>(_dropRate);
@@ -42,11 +46,13 @@ public partial class MobSpawnController : Node3D
 	// --- PUBLIC API ---
 	public void SpawnMob(Transform3D targetTransform)
 	{
+		Vector3 position = _spawnArea.GetRandomPoint();
 		Node mobNode = mobScene.Instantiate();
 
 		if (mobNode is Node3D node3D)
 		{
 			node3D.GlobalTransform = targetTransform;
+			node3D.Position = position;
 		}
 
 		if (mobNode is MobController mobController)
