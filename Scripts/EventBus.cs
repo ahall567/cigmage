@@ -12,7 +12,7 @@ public partial class EventBus : Node
     // --- PLAYER ---
     public event Action<float, float> ManaValueChanged;
     public event Action<float, float> PlayerHealthValueChanged;
-    public event Action PlayerHealthZero;
+    public event Action PlayerDied;
     public event Action<int> PlayerCigValueChanged;
     
     #endregion
@@ -28,8 +28,8 @@ public partial class EventBus : Node
     public void PublishPlayerHealthValueChanged(float newValue, float maxValue)
         => PlayerHealthValueChanged?.Invoke(newValue, maxValue);
 
-    public void PublishPlayerHealthZero()
-        => PlayerHealthZero?.Invoke();
+    public void PublishPlayerDied()
+        => PlayerDied?.Invoke();
 
     public void PublishCigValueChanged(int newValue)
         => PlayerCigValueChanged?.Invoke(newValue);

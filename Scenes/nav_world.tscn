@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://5aspps6v72yx" path="res://Scenes/cig_consumable.tscn" id="6_wbqnv"]
 [ext_resource type="Script" uid="uid://c852nxsdwkkm2" path="res://Scripts/Environment/SpawnArea.cs" id="7_4wc8v"]
 [ext_resource type="PackedScene" uid="uid://bo2qixpjdfybh" path="res://Scenes/PlayerCharacter/ui_manager.tscn" id="7_t1535"]
+[ext_resource type="Script" uid="uid://b0nxqxw3wxc7v" path="res://Scripts/Environment/Killzone.cs" id="8_4wc8v"]
 
 [sub_resource type="NavigationMesh" id="NavigationMesh_a4ac1"]
 vertices = PackedVector3Array(-9.75, 0.3125, 0.25, -9.25, 0.3125, 0.75, -7.75, 0.3125, -1.75, -10.75, 0.3125, 0.5, -49.5, 0.3125, 7.25, -13.75, 0.3125, 7.25, -10, 0.3125, 1.75, -10.75, 0.3125, 1.25, -6.5, 0.3125, -2.5, -6.5, 0.3125, -49.5, -49.5, 0.3125, -49.5, -5.5, 0.3125, -2, -5.75, 0.3125, -1, 4.5, 0.3125, -0.5, 4.75, 0.3125, -1, 6.25, 0.3125, -1, 6.25, 0.3125, -49.5, 7.25, 0.3125, -1, 49.5, 0.3125, -1.25, 49.5, 0.3125, -49.5, 6, 0.3125, 1.25, 6, 0.3125, 1.75, 7, 0.3125, 1.75, 7.75, 0.3125, 1, 49.5, 0.3125, 2.5, 7.75, 0.3125, -0.75, 7.25, 0.3125, 2.25, 5, 0.3125, 2, 4.5, 0.3125, 1, 5, 0.3125, 3.75, -11.75, 0.3125, 7.5, -12.75, 0.3125, 8, -12.75, 0.3125, 49.5, 6.25, 0.3125, 49.5, 6.25, 0.3125, 4, 7.25, 0.3125, 3.75, 49.5, 0.3125, 49.5, -13.5, 0.3125, 8, -49.5, 0.3125, 49.5)
@@ -27,6 +28,9 @@ glow_enabled = true
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lu27o"]
 albedo_color = Color(0.5372549, 0.31764707, 0.16078432, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_50ilm"]
+size = Vector3(150, 1, 150)
 
 [node name="NavigationRegion3D" type="NavigationRegion3D" unique_id=1212651794]
 navigation_mesh = SubResource("NavigationMesh_a4ac1")
@@ -87,3 +91,11 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 2.0788238, -5)
 
 [node name="HealthConsumable2" parent="." unique_id=1968363191 instance=ExtResource("6_wbqnv")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.031288, 0.20523274, 0.8855047)
+
+[node name="Killzone" type="Area3D" parent="." unique_id=1823117021]
+collision_mask = 6
+script = ExtResource("8_4wc8v")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Killzone" unique_id=300820528]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -9.765808, 0)
+shape = SubResource("BoxShape3D_50ilm")

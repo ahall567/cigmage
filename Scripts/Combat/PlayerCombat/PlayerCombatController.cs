@@ -92,7 +92,7 @@ public partial class PlayerCombatController : Node3D
 
     private void OnHealthZero()
     {
-        EventBus.Instance.PublishPlayerHealthZero();
+        EventBus.Instance.PublishPlayerDied();
     }
 
     private void OnCigRefillTaken(int amount)

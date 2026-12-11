@@ -66,16 +66,16 @@ public partial class UIManager : Control
 
 	private void SubscribeToEvents()
 	{
-		EventBus.Instance.PlayerHealthZero += OnPlayerHealthZero;
+		EventBus.Instance.PlayerDied += OnPlayerDied;
 	}
 
 	private void UnsubscribeFromEvents()
 	{
-		EventBus.Instance.PlayerHealthZero -= OnPlayerHealthZero;
+		EventBus.Instance.PlayerDied -= OnPlayerDied;
 	}
 	
 	// --- EVENT HANDLERS ---
-	private void OnPlayerHealthZero()
+	private void OnPlayerDied()
 	{
 		_playerUIPanel.Hide();
 		Input.MouseMode = Input.MouseModeEnum.Visible;

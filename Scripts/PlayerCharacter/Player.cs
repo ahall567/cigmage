@@ -60,4 +60,9 @@ public partial class Player : CharacterBody3D
 	{
 		return _targets.GetNextTarget();
 	}
+
+	public void Kill()
+	{
+		EventBus.Instance.PublishPlayerDied();
+	}
 }
