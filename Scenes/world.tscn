@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://b7ng14orilvfr"]
 
-[ext_resource type="Texture2D" uid="uid://x08kdb7pb8g2" path="res://Assets/128x128/Tile/Tile_15-128x128.png" id="1_go701"]
+[ext_resource type="Texture2D" uid="uid://x08kdb7pb8g2" path="res://Assets/Textures/Tile/Tile_15-128x128.png" id="1_go701"]
 [ext_resource type="PackedScene" uid="uid://be22lshyylgcn" path="res://Assets/Environment/banner_shield_white.gltf" id="3_5a7ea"]
-[ext_resource type="Texture2D" uid="uid://bdf0aa4dqp7d7" path="res://Assets/Environment/dungeon_texture.png" id="4_8j60k"]
+[ext_resource type="Texture2D" uid="uid://bdf0aa4dqp7d7" path="res://Assets/Textures/dungeon_texture.png" id="4_8j60k"]
 [ext_resource type="PackedScene" uid="uid://dg71jl6uuwxj6" path="res://Scenes/PlayerCharacter/player.tscn" id="5_5ukr8"]
 [ext_resource type="PackedScene" uid="uid://dy4xwfb4na8rk" path="res://Assets/Environment/stairs_wood.gltf" id="5_fo5ed"]
 [ext_resource type="PackedScene" uid="uid://br6su254b20v" path="res://Scenes/mob.tscn" id="6_5ukr8"]

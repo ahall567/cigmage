@@ -5,7 +5,7 @@
 [ext_resource type="Script" uid="uid://bh2m77wqd8nqi" path="res://Scripts/Combat/PlayerCombat/PlayerCombatController.cs" id="2_jfyvd"]
 [ext_resource type="Script" uid="uid://bf5jqhjmnyeey" path="res://Scripts/PlayerCharacter/Cig/CigBase.cs" id="3_hfuwt"]
 [ext_resource type="Script" uid="uid://b51qyd0lwgha4" path="res://Scripts/Spells/SpellBase.cs" id="4_pd7d3"]
-[ext_resource type="Resource" uid="uid://dy16w7g8yi02q" path="res://Scripts/Spells/Fireball/fireball_data.tres" id="5_dvowb"]
+[ext_resource type="Resource" uid="uid://dy16w7g8yi02q" path="res://Data/Spells/fireball_data.tres" id="5_dvowb"]
 [ext_resource type="Script" uid="uid://unhioym4hmo4" path="res://Scripts/PlayerCharacter/Cig/CigInventory.cs" id="5_pd7d3"]
 [ext_resource type="Script" uid="uid://bumk1xf16apsp" path="res://Scripts/Combat/PlayerCombat/StateMachine/PlayerCombatStateMachine.cs" id="6_ey6oa"]
 [ext_resource type="Script" uid="uid://bhpfc4pbvd41r" path="res://Scripts/Combat/PlayerCombat/StateMachine/PlayerCombatStateIdle.cs" id="7_7s8nq"]
