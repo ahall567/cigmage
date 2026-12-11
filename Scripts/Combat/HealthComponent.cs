@@ -19,10 +19,7 @@ public partial class HealthComponent : Node
             if (_currentHealth != clampedValue)
             {
                 _currentHealth = clampedValue;
-                
                 HealthChanged?.Invoke(_currentHealth, _maxHealth);
-                GD.Print($"Health: {_currentHealth}");
-
                 if (_currentHealth <= 0) HealthZero?.Invoke();
             }
         }

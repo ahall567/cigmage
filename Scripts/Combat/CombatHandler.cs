@@ -109,7 +109,6 @@ public partial class CombatHandler : Node
 
     public void ApplyHeal(float amount)
     {
-        GD.Print($"{Name}: ApplyHeal Called");
         if (amount <= 0) return;
         _health?.Increase(amount);
     }
@@ -156,7 +155,6 @@ public partial class CombatHandler : Node
         foreach (var effect in payload.Effects)
         {
             effect.Apply(this, ctx);
-            GD.Print($"{_debugName} is accepting an effect: {effect.GetType()}");
         }
         
         PayloadHandled?.Invoke(payload);
