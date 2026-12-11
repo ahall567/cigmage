@@ -24,7 +24,6 @@ public partial class CigInventory : Node
 			}
 			
 			CigAmountChanged?.Invoke(_currentValue);
-			GD.Print($"CigInventory: {_currentValue}/{_maxValue}");
 		}
 	}
 
