@@ -14,19 +14,15 @@ public partial class CigStateExhale : CigStateBase
     public event Action ExhaleCompleted;
     
     // --- STATE METHODS ---
-    public override async void Enter()
+    public override void Update(double delta)
     {
-        base.Enter();
-
-        await WaitTime();
-        ExhaleCompleted?.Invoke();
-        CigStateMachine.ChangeState(CigState.Idle);
+        base.Update(delta);
+        // TODO: Change this an OnAnimationFinished handler once AnimationPlayer is implemented
+        if (TimeInState >= 0.5f) CigStateMachine.ChangeState(CigState.Idle);
     }
-    
-    // --- INTERNAL LOGIC ---
-    // TODO: Remove coroutine once AnimationPlayer is implemented.
-    private async Task WaitTime()
+
+    public override void Exit()
     {
-        await ToSignal(GetTree().CreateTimer(0.5f), SceneTreeTimer.SignalName.Timeout);
+        ExhaleCompleted?.Invoke();
     }
 }

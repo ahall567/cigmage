@@ -8,37 +8,22 @@ public partial class SpellStateCharge : SpellStateBase, IRequireSpellData
 {
     public override SpellState StateKey => SpellState.Charge;
 
-    private Timer _chargeTimer;
+    private float _chargeTime;
     
     // --- EVENTS ---
     public event Action ChargeCompleted;
     
-    // --- CLASS OVERRIDES ---
-    public override void Enter()
+    // --- STATE METHODS ---
+    public override void Update(double delta)
     {
-        base.Enter();
-        if (_chargeTimer != null) _chargeTimer.Start();
-    }
-
-    public override void Exit()
-    {
-        base.Exit();
-        if (_chargeTimer != null) _chargeTimer.Stop();
+        base.Update(delta);
+        // TODO: Change this an OnAnimationFinished handler once AnimationPlayer is implemented
+        if (TimeInState >= _chargeTime) SpellStateMachine.ChangeState(SpellState.Cast);
     }
     
     // --- IRequireSpellData IMPLEMENTATION ---
     public void InitFromData(SpellDataResource spellData)
     {
-        _chargeTimer = new Timer();
-        _chargeTimer.WaitTime = spellData.ChargeTime;
-        _chargeTimer.OneShot = true;
-        _chargeTimer.Timeout += OnChargeTimerExpired;
-        AddChild(_chargeTimer);
-    }
-
-    // --- EVENT HANDLERS ---
-    private void OnChargeTimerExpired()
-    {
-        ChargeCompleted?.Invoke();
+        _chargeTime = spellData.ChargeTime;
     }
 }

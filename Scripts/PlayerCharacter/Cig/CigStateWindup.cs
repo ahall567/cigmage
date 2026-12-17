@@ -11,20 +11,11 @@ public partial class CigStateWindup : CigStateBase
     
     // --- EVENTS ---
     public event Action WindupCompleted;
-    
-    // --- STATE METHODS ---
-    public override async void Enter()
-    {
-        base.Enter();
 
-        await WaitTime();
-        CigStateMachine.ChangeState(CigState.Inhale);
-    }
-    
-    // --- INTERNAL LOGIC ---
-    // TODO: Remove coroutine once AnimationPlayer is implemented.
-    private async Task WaitTime()
+    public override void Update(double delta)
     {
-        await ToSignal(GetTree().CreateTimer(0.5f), SceneTreeTimer.SignalName.Timeout);
+        base.Update(delta);
+        // TODO: Change this an OnAnimationFinished handler once AnimationPlayer is implemented
+        if (TimeInState >= 0.5f) CigStateMachine.ChangeState(CigState.Inhale);
     }
 }
