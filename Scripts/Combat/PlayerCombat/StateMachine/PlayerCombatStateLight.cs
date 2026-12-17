@@ -14,20 +14,16 @@ public partial class PlayerCombatStateLight : PlayerCombatStateBase
 	public event Action LightComplete;
 	
 	// --- STATE METHODS ---
-	public override async void Enter()
+	public override void Update(double delta)
 	{
-		base.Enter();
-		Cig.Relight();
-
-		await WaitTime();
-		LightComplete?.Invoke();
-		StateMachine.ChangeState(PlayerCombatState.Idle);
+		base.Update(delta);
+		// TODO: Change this an OnAnimationFinished handler once AnimationPlayer is implemented
+		if (TimeInState >= 0.5f) StateMachine.ChangeState(PlayerCombatState.Idle);
 	}
-	
-	// --- INTERNAL LOGIC ---
-	// TODO: Remove coroutine once AnimationPlayer is implemented.
-	private async Task WaitTime()
+
+	public override void Exit()
 	{
-		await ToSignal(GetTree().CreateTimer(0.5f), SceneTreeTimer.SignalName.Timeout);
+		base.Exit();
+		LightComplete?.Invoke();
 	}
 }
