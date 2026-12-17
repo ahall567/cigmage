@@ -1,6 +1,4 @@
 using Godot;
-using CigMage.Extensions;
-using CigMage.PlayerCharacter;
 using CigMage.PlayerCharacter.Cig;
 using CigMage.StateMachine;
 using CigMage.Spells;

@@ -26,6 +26,7 @@
 [ext_resource type="Script" uid="uid://bu00kmn45x8xm" path="res://Scripts/Combat/PlayerCombat/ManaComponent.cs" id="22_w8k4c"]
 [ext_resource type="Script" uid="uid://cx7f3msraa047" path="res://Scripts/Combat/HealthComponent.cs" id="23_a3coa"]
 [ext_resource type="Script" uid="uid://cin47043gfa88" path="res://Scripts/Combat/PlayerCombat/StateMachine/PlayerCombatStateLight.cs" id="23_dvowb"]
+[ext_resource type="Script" uid="uid://cilgdp7qta8py" path="res://Scripts/Combat/PlayerCombat/StateMachine/PlayerCombatStateCough.cs" id="24_7s8nq"]
 [ext_resource type="Script" uid="uid://d0s8gukj1746v" path="res://Scripts/Combat/HurtboxComponent.cs" id="24_ij8nk"]
 [ext_resource type="Script" uid="uid://bwe1vosondtnp" path="res://Scripts/PlayerCharacter/MobTargets.cs" id="28_ey6oa"]
 
@@ -58,7 +59,7 @@ text = "CombatState"
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 0, -2)
 script = ExtResource("3_hfuwt")
 _manaComponent = NodePath("../CombatHandler/ManaComponent")
-_refillRate = 25.0
+_refillRate = 10.0
 _maxLifetime = 50.0
 
 [node name="CigStateLabel" type="Label3D" parent="PlayerHead/Camera3D/PlayerCombatController/CigBase" unique_id=1063308648]
@@ -155,6 +156,12 @@ metadata/_custom_type_script = "uid://strq8n4iglmv"
 script = ExtResource("23_dvowb")
 StateLabel = NodePath("../../CombatStateLabel")
 metadata/_custom_type_script = "uid://cin47043gfa88"
+
+[node name="PlayerCombatStateCough" type="Node" parent="PlayerHead/Camera3D/PlayerCombatController/PlayerCombatStateMachine" unique_id=664768931 node_paths=PackedStringArray("StateLabel", "Parent")]
+script = ExtResource("24_7s8nq")
+StateLabel = NodePath("../../CombatStateLabel")
+Parent = NodePath("../..")
+metadata/_custom_type_script = "uid://cilgdp7qta8py"
 
 [node name="CombatHandler" type="Node" parent="PlayerHead/Camera3D/PlayerCombatController" unique_id=978138111 node_paths=PackedStringArray("_hurtbox", "_health")]
 script = ExtResource("21_3nu1x")

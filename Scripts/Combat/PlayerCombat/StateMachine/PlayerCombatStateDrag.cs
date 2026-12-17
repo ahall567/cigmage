@@ -1,4 +1,3 @@
-using CigMage.PlayerCharacter.Cig;
 using Godot;
 
 namespace CigMage.Combat.PlayerCombat.StateMachine;
