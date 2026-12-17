@@ -8,19 +8,17 @@ public partial class PlayerCombatStateDrag : PlayerCombatStateBase
 {
     public override PlayerCombatState StateKey => PlayerCombatState.Drag;
 
-    public override bool CanEnter => Cig is { IsEmpty: false };
+    public override bool CanEnter =>
+        Cig is { IsEmpty: false }
+        && CigStateMachine.IsIdle
+        && !SpellStateMachine.IsBusy;
     
     // --- STATE METHODS ---
-    public override void Init()
-    {
-        base.Init();
-        CigStateMachine.ExhaleCompleted += OnExhaleCompleted;
-    }
     public override void Enter()
     {
         base.Enter();
         CigStateMachine.TooMuchSmoke += OnTooMuchSmoke;
-        CigStateMachine.ChangeState(CigState.Windup);
+        CigStateMachine.BeginSmoking();
     }
 
     public override void HandleInput(InputEvent @event)
@@ -35,7 +33,7 @@ public partial class PlayerCombatStateDrag : PlayerCombatStateBase
     public override void Exit()
     {
         CigStateMachine.TooMuchSmoke -= OnTooMuchSmoke;
-        CigStateMachine.ChangeState(CigState.Exhale);
+        CigStateMachine.StopSmoking();
     }
     
     // --- GODOT OVERRIDES ---
@@ -46,11 +44,6 @@ public partial class PlayerCombatStateDrag : PlayerCombatStateBase
     
     // --- EVENT HANDLERS ---
 
-    private void OnExhaleCompleted()
-    {
-        CigStateMachine.ChangeState(CigState.Idle);
-    }
-
     private void OnTooMuchSmoke()
     {
         StateMachine.ChangeState(PlayerCombatState.Cough);
@@ -59,7 +52,6 @@ public partial class PlayerCombatStateDrag : PlayerCombatStateBase
     // --- INTERNAL LOGIC ---
     private void UnsubscribeFromEvents()
     {
-        CigStateMachine.ExhaleCompleted -= OnExhaleCompleted;
         CigStateMachine.TooMuchSmoke -= OnTooMuchSmoke;
     }
 }
