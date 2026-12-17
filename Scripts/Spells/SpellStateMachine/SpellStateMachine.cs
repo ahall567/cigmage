@@ -51,7 +51,7 @@ public partial class SpellStateMachine : StateMachine<SpellState>
     private void UnsubscribeFromEvents()
     {
         if (States[SpellState.Charge] is SpellStateCharge chargeState) chargeState.ChargeCompleted -= OnChargeCompleted;
-        if (States[SpellState.Cast] is SpellStateCast castState) castState.CastFailed += OnCastFailed;
+        if (States[SpellState.Cast] is SpellStateCast castState) castState.CastFailed -= OnCastFailed;
         if (States[SpellState.Recover] is SpellStateRecover recoverState) recoverState.RecoveryCompleted -= OnRecoveryCompleted;
     }
     
