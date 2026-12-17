@@ -13,6 +13,7 @@ public partial class CigStateInhale : CigStateBase
     private bool _coughed;
 
     public event Action TooMuchSmoke;
+    public event Action InhaleCompleted;
     
     
     // --- STATE METHODS ---
@@ -30,5 +31,11 @@ public partial class CigStateInhale : CigStateBase
             TooMuchSmoke?.Invoke();
         }
         CigBaseParent.RegenMana(delta);
+    }
+
+    public override void Exit()
+    {
+        base.Exit();
+        InhaleCompleted.Invoke();
     }
 }

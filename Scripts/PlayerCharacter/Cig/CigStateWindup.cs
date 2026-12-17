@@ -18,4 +18,10 @@ public partial class CigStateWindup : CigStateBase
         // TODO: Change this an OnAnimationFinished handler once AnimationPlayer is implemented
         if (TimeInState >= 0.5f) CigStateMachine.ChangeState(CigState.Inhale);
     }
+
+    public override void Exit()
+    {
+        base.Exit();
+        WindupCompleted?.Invoke();
+    }
 }

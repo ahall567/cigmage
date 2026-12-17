@@ -23,6 +23,7 @@ public partial class CigStateExhale : CigStateBase
 
     public override void Exit()
     {
+        base.Exit();
         ExhaleCompleted?.Invoke();
     }
 }

@@ -1,5 +1,6 @@
 using Godot;
 using System;
+using CigMage.PlayerCharacter.Cig;
 
 namespace CigMage.Combat.PlayerCombat.StateMachine;
 
@@ -7,6 +8,10 @@ namespace CigMage.Combat.PlayerCombat.StateMachine;
 public partial class PlayerCombatStateLight : PlayerCombatStateBase
 {
 	public override PlayerCombatState StateKey => PlayerCombatState.Light;
+
+	public override bool CanEnter =>
+		Cig is { IsEmpty: true }
+		&& CigStateMachine.IsIdle;
 	
 	// --- EVENTS ---
 	public event Action LightComplete;

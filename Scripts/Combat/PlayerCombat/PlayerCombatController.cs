@@ -97,7 +97,6 @@ public partial class PlayerCombatController : Node3D
 
     private void OnCigRefillTaken(int amount)
     {
-        GD.Print("PlayerCombatController: OnCigRefillTaken");
         _cig?.RefillInventory(amount);
     }
 }
