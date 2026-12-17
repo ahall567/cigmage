@@ -12,18 +12,20 @@ public partial class PlayerCombatStateCast : PlayerCombatStateBase
         SpellStateMachine.IsIdle
         && !CigStateMachine.IsBusy;
 
-    // --- GODOT OVERRIDES ---
-    public override void _ExitTree()
-    {
-        UnsubscribeFromEvents();
-    }
-
     // --- STATE METHODS ---
     public override void Enter()
     {
         base.Enter();
-        SpellStateMachine.RecoveryCompleted += OnRecoveryCompleted;
         SpellStateMachine.BeginCast();
+    }
+
+    public override void Update(double delta)
+    {
+        base.Update(delta);
+        if (!SpellStateMachine.IsBusy)
+        {
+            StateMachine.ChangeState(PlayerCombatState.Idle);
+        }
     }
 
     public override void HandleInput(InputEvent @event)
@@ -37,16 +39,6 @@ public partial class PlayerCombatStateCast : PlayerCombatStateBase
 
     public override void Exit()
     {
-        SpellStateMachine.RecoveryCompleted -= OnRecoveryCompleted;
         SpellStateMachine.ReleaseCast();
     }
-    
-    // --- INTERNAL LOGIC ---
-    private void UnsubscribeFromEvents()
-    {
-        SpellStateMachine.RecoveryCompleted -= OnRecoveryCompleted;
-    }
-    
-    // --- EVENT HANDLERS ---
-    private void OnRecoveryCompleted() => StateMachine.ChangeState(PlayerCombatState.Idle);
 }
