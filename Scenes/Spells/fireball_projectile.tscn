@@ -21,6 +21,8 @@ metadata/_custom_type_script = "uid://d2b6iq0cnnsil"
 [sub_resource type="SphereShape3D" id="SphereShape3D_toovh"]
 
 [node name="SpellObject" type="RigidBody3D" unique_id=1241494251]
+collision_layer = 8
+collision_mask = 64
 physics_material_override = SubResource("PhysicsMaterial_0mxqg")
 contact_monitor = true
 max_contacts_reported = 1
@@ -42,8 +44,6 @@ _attackEffects = Array[ExtResource("3_d7dsg")]([SubResource("Resource_nkhao")])
 metadata/_custom_type_script = "uid://bdl15hgmpvkub"
 
 [node name="Hitbox" type="Area3D" parent="." unique_id=1235754008]
-collision_layer = 8
-collision_mask = 64
 script = ExtResource("3_60ydo")
 metadata/_custom_type_script = "uid://cmcy30iuevh6v"
 

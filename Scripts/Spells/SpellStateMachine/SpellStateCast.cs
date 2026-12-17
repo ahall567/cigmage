@@ -38,7 +38,6 @@ public partial class SpellStateCast : SpellStateBase
     public override void Enter()
     {
         base.Enter();
-        
         OnCastCooldownExpired();
     }
 

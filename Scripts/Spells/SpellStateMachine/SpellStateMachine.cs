@@ -64,6 +64,7 @@ public partial class SpellStateMachine : StateMachine<SpellState>
     private void OnCastFailed()
     {
         SpellCastFailed?.Invoke();
+        ReleaseCast();
     }
     
     private void OnRecoveryCompleted()
