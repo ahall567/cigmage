@@ -1,7 +1,5 @@
 using Godot;
 using System;
-using System.Threading.Tasks;
-using CigMage.PlayerCharacter.Cig;
 
 namespace CigMage.Combat.PlayerCombat.StateMachine;
 
@@ -14,6 +12,12 @@ public partial class PlayerCombatStateLight : PlayerCombatStateBase
 	public event Action LightComplete;
 	
 	// --- STATE METHODS ---
+	public override void Enter()
+	{
+		base.Enter();
+		Cig.Relight();
+	}
+	
 	public override void Update(double delta)
 	{
 		base.Update(delta);
