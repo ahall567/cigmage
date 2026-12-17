@@ -87,12 +87,15 @@ public partial class StateMachine<T> : Node where T: Enum
             return;
         }
 
+        if (newState == _currentState) return;
         if (!newState.CanEnter) return;
         if (!_currentState.CanExit) return;
-        _currentState.Exit();
+
+        State<T> oldState = _currentState;
+        oldState.Exit();
+        _currentState = newState;
         newState.TimeInState = 0;
         newState.Enter();
-        _currentState = newState;
     }
 
     /// <summary>
