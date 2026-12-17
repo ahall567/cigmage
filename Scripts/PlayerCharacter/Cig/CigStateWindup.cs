@@ -18,7 +18,7 @@ public partial class CigStateWindup : CigStateBase
         base.Enter();
 
         await WaitTime();
-        WindupCompleted?.Invoke();
+        CigStateMachine.ChangeState(CigState.Inhale);
     }
     
     // --- INTERNAL LOGIC ---

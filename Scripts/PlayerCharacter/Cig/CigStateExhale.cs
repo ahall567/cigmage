@@ -19,6 +19,7 @@ public partial class CigStateExhale : CigStateBase
 
         await WaitTime();
         ExhaleCompleted?.Invoke();
+        CigStateMachine.ChangeState(CigState.Idle);
     }
     
     // --- INTERNAL LOGIC ---

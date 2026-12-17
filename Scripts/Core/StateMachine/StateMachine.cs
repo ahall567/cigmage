@@ -60,6 +60,7 @@ public partial class StateMachine<T> : Node where T: Enum
 
     public override void _Process(double delta)
     {
+        _currentState.TimeInState += delta;
         _currentState.Update(delta);
     }
 
@@ -87,8 +88,9 @@ public partial class StateMachine<T> : Node where T: Enum
         if (!newState.CanEnter) return;
         if (!_currentState.CanExit) return;
         _currentState.Exit();
-        _currentState = newState;
+        newState.TimeInState = 0;
         newState.Enter();
+        _currentState = newState;
     }
 
     /// <summary>

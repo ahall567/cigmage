@@ -11,6 +11,7 @@ public partial class CigStateMachine : StateMachine<CigState>
 
     public event Action WindupCompleted;
     public event Action ExhaleCompleted;
+    public event Action TooMuchSmoke;
 
     public override void _Ready()
     {
@@ -30,12 +31,14 @@ public partial class CigStateMachine : StateMachine<CigState>
     {
         if (States[CigState.Windup] is CigStateWindup windupState) windupState.WindupCompleted += OnWindupCompleted;
         if (States[CigState.Exhale] is CigStateExhale exhaleState) exhaleState.ExhaleCompleted += OnExhaleCompleted;
+        if (States[CigState.Inhale] is CigStateInhale inhaleState) inhaleState.TooMuchSmoke += OnTooMuchSmoke;
     }
 
     private void UnsubscribeFromEvents()
     {
         if (States[CigState.Windup] is CigStateWindup windupState) windupState.WindupCompleted -= OnWindupCompleted;
         if (States[CigState.Exhale] is CigStateExhale exhaleState) exhaleState.ExhaleCompleted -= OnExhaleCompleted;
+        if (States[CigState.Inhale] is CigStateInhale inhaleState) inhaleState.TooMuchSmoke -= OnTooMuchSmoke;
     }
     
     // --- EVENT HANDLERS ---
@@ -47,5 +50,10 @@ public partial class CigStateMachine : StateMachine<CigState>
     private void OnExhaleCompleted()
     {
         ExhaleCompleted?.Invoke();
+    }
+
+    private void OnTooMuchSmoke()
+    {
+        TooMuchSmoke?.Invoke();
     }
 }

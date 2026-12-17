@@ -11,17 +11,15 @@ public partial class PlayerCombatStateDrag : PlayerCombatStateBase
     public override bool CanEnter => Cig is { IsEmpty: false };
     
     // --- STATE METHODS ---
+    public override void Init()
+    {
+        base.Init();
+        CigStateMachine.ExhaleCompleted += OnExhaleCompleted;
+    }
     public override void Enter()
     {
         base.Enter();
-        
-        // Unsubscribe firs to prevent duplicate subscriptions
-        CigStateMachine.WindupCompleted -= OnWindupCompleted;
-        CigStateMachine.ExhaleCompleted -= OnExhaleCompleted;
-        
-        CigStateMachine.WindupCompleted += OnWindupCompleted;
-        CigStateMachine.ExhaleCompleted += OnExhaleCompleted;
-        
+        CigStateMachine.TooMuchSmoke += OnTooMuchSmoke;
         CigStateMachine.ChangeState(CigState.Windup);
     }
 
@@ -36,8 +34,7 @@ public partial class PlayerCombatStateDrag : PlayerCombatStateBase
 
     public override void Exit()
     {
-        CigStateMachine.WindupCompleted -= OnWindupCompleted;
-        
+        CigStateMachine.TooMuchSmoke -= OnTooMuchSmoke;
         CigStateMachine.ChangeState(CigState.Exhale);
     }
     
@@ -48,17 +45,10 @@ public partial class PlayerCombatStateDrag : PlayerCombatStateBase
     }
     
     // --- EVENT HANDLERS ---
-    private void OnWindupCompleted()
-    {
-        CigStateMachine.WindupCompleted -= OnWindupCompleted;
-        CigStateMachine.ChangeState(CigState.Inhale);
-    }
 
     private void OnExhaleCompleted()
     {
-        CigStateMachine.ExhaleCompleted -= OnExhaleCompleted;
         CigStateMachine.ChangeState(CigState.Idle);
-        
     }
 
     private void OnTooMuchSmoke()
@@ -69,7 +59,7 @@ public partial class PlayerCombatStateDrag : PlayerCombatStateBase
     // --- INTERNAL LOGIC ---
     private void UnsubscribeFromEvents()
     {
-        CigStateMachine.WindupCompleted -= OnWindupCompleted;
         CigStateMachine.ExhaleCompleted -= OnExhaleCompleted;
+        CigStateMachine.TooMuchSmoke -= OnTooMuchSmoke;
     }
 }

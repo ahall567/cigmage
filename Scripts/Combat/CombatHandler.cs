@@ -21,7 +21,7 @@ public partial class CombatHandler : Node
     
     // --- EVENTS ---
     public event Action<float>? DamageTaken;
-    public event Action<float>? KnockbackTaken;
+    public event Action<float, Vector3>? KnockbackTaken;
     public event Action<int>? CigRefillTaken;
     public event Action<CombatPayload>? PayloadHandled;
     // TODO: Put this in global event bus
@@ -98,7 +98,7 @@ public partial class CombatHandler : Node
     public void ApplyKnockback(float force, Vector3 sourcePosition)
     {
         if (force <= 0) return;
-        KnockbackTaken?.Invoke(force);
+        KnockbackTaken?.Invoke(force, sourcePosition);
     }
 
     public void ApplyCigRefill(int amount)

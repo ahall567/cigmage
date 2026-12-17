@@ -58,7 +58,7 @@ text = "CombatState"
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 0, -2)
 script = ExtResource("3_hfuwt")
 _manaComponent = NodePath("../CombatHandler/ManaComponent")
-_refillRate = 10.0
+_refillRate = 25.0
 _maxLifetime = 50.0
 
 [node name="CigStateLabel" type="Label3D" parent="PlayerHead/Camera3D/PlayerCombatController/CigBase" unique_id=1063308648]
