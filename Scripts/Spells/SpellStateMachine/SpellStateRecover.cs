@@ -7,6 +7,7 @@ namespace CigMage.Spells.SpellStateMachine;
 public partial class SpellStateRecover : SpellStateBase, IRequireSpellData
 {
     public override SpellState StateKey => SpellState.Recover;
+    public override bool BlocksOtherActions => false;
 
     private Timer _recoveryTimer;
     

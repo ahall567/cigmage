@@ -8,6 +8,7 @@ namespace CigMage.Spells.SpellStateMachine;
 public partial class SpellStateMachine : StateMachine<SpellState>
 {
     private SpellState _initialState = SpellState.Idle;
+    public bool IsIdle => CurrentState.StateKey == SpellState.Idle;
     
     // --- EVENTS ---
     public event Action ChargeCompleted;
@@ -26,6 +27,17 @@ public partial class SpellStateMachine : StateMachine<SpellState>
     public override void _ExitTree()
     {
         UnsubscribeFromEvents();
+    }
+    
+    // --- PUBLIC API ---
+    public void BeginCast() => ChangeState(SpellState.Charge);
+
+    public void ReleaseCast()
+    {
+        if (CurrentState.StateKey is SpellState.Charge or SpellState.Cast)
+        {
+            ChangeState(SpellState.Recover);
+        }
     }
 
     // --- INTERNAL LOGIC ---

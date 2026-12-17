@@ -25,6 +25,7 @@ public abstract partial class State<T> : Node where T: Enum
 
     public virtual bool CanEnter => true;
     [Export] public bool CanExit = true;
+    public virtual bool BlocksOtherActions => true;
     
     /// <summary> Seconds spent in this state since it was last entered. Maintained by the StateMachine.</summary>
     public double TimeInState { get; internal set; }

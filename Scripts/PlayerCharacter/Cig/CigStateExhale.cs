@@ -8,7 +8,8 @@ namespace CigMage.PlayerCharacter.Cig;
 public partial class CigStateExhale : CigStateBase
 {
     public override CigState StateKey => CigState.Exhale;
-    
+    public override bool BlocksOtherActions => false;
+
     // --- EVENTS ---
     public event Action ExhaleCompleted;
     

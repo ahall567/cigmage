@@ -6,4 +6,5 @@ namespace CigMage.Spells.SpellStateMachine;
 public partial class SpellStateIdle : SpellStateBase
 {
     public override SpellState StateKey => SpellState.Idle;
+    public override bool BlocksOtherActions => false;
 }

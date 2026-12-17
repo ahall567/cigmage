@@ -33,6 +33,8 @@ public partial class StateMachine<T> : Node where T: Enum
     private State<T> _currentState;
     public State<T> CurrentState => _currentState;
 
+    public bool IsBusy => _currentState.BlocksOtherActions;
+
     // --- GODOT OVERRIDES ---
     /// <summary>
     /// Discovers all child <see cref="State{T}"/> nodes, initializes them,

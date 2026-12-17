@@ -9,10 +9,13 @@ public partial class CigStateMachine : StateMachine<CigState>
 {
     private CigState _initialState = CigState.Idle;
 
+    public bool IsIdle => CurrentState.StateKey == CigState.Idle;
+
     public event Action WindupCompleted;
     public event Action ExhaleCompleted;
     public event Action TooMuchSmoke;
 
+    // --- GODOT OVERRIDES ---
     public override void _Ready()
     {
         InitialState = _initialState;
@@ -24,6 +27,16 @@ public partial class CigStateMachine : StateMachine<CigState>
     public override void _ExitTree()
     {
         UnsubscribeFromEvents();
+    }
+    
+    // --- PUBLIC API ---
+    public void BeginSmoking() => ChangeState(CigState.Windup);
+    public void StopSmoking()
+    {
+        if (CurrentState.StateKey is CigState.Windup or CigState.Inhale)
+        {
+            ChangeState(CigState.Exhale);
+        }
     }
     
     // --- INTERNAL LOGIC ---
